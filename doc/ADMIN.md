@@ -14,7 +14,7 @@ Upstream has its own per-client-IP rate limiter, based on the `X-Forwarded-For` 
 
 ## 500 errors on question pages
 
-StackOverflow actively blocks scraping from some IPs (datacenter ranges in particular). When that happens, question pages fail (an "Error: Received a non-OK status code 403" banner or a 500) while the home page keeps working; this is an upstream behavior this package cannot fix.
+StackOverflow moved its HTML behind a Cloudflare challenge, so the HTML scraper 403s from most servers (upstream issue #175). This package therefore sets `SCRAPER=api` in `/var/www/anonymousoverflow/.env`, fetching through the official StackExchange API (no Cloudflare). Anonymous quota is ~300 calls/day (~75 page loads, 4 calls each); add a free `API_KEY` (uncomment the line in `.env`, key from https://api.stackexchange.com/settings) for ~10,000/day, then `systemctl restart anonymousoverflow`. Known API-mode gap: images hosted directly on stackexchange.com may not render (upstream limitation).
 
 ## Footer says an older version
 
