@@ -18,4 +18,4 @@ StackOverflow moved its HTML behind a Cloudflare challenge, so the HTML scraper 
 
 ## Footer says an older version
 
-Upstream hardcodes the version string in `config/version.go` and has shipped releases without bumping it (v1.14.1 still displays "Version 1.13.0"). The packaged source is what the manifest pins; the footer text is cosmetic.
+Upstream hardcodes the version string in `config/version.go` and ships releases without bumping it (v1.14.1 displays "Version 1.13.0"). This package fixes it at build time via `patches/main/0001-version-string.patch`; if upstream ever bumps the real string, that patch will print a "Patch ... failed to apply" warning during upgrade — harmless, but delete the patch file in that case.
